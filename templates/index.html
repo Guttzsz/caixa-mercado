@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Caixa - Mercado</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="caixa">
+
+        <header class="caixa-header">
+            <span class="caixa-header-numero">CAIXA 01</span>
+            <span class="caixa-header-nome">Mercado</span>
+        </header>
+
+        {% if mensagem %}
+        <div class="aviso">{{ mensagem }}</div>
+        {% endif %}
+
+        <form action="/adicionar" method="POST" class="form-adicionar">
+            <input
+                type="text"
+                name="codigo_barra"
+                placeholder="Código de barras"
+                autofocus
+                autocomplete="off"
+            >
+            <input
+                type="number"
+                name="quantidade"
+                value="1"
+                min="1"
+            >
+            <button type="submit">Adicionar</button>
+        </form>
+
+        <div class="recibo">
+            {% if carrinho %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Qtd</th>
+                            <th>Item</th>
+                            <th>Unit.</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in carrinho %}
+                        <tr>
+                            <td>{{ item.quantidade }}</td>
+                            <td>{{ item.nome }}</td>
+                            <td>R$ {{ "%.2f"|format(item.preco_unitario) }}</td>
+                            <td>R$ {{ "%.2f"|format(item.subtotal) }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p class="recibo-vazio">Nenhum item ainda. Digite um código de barras acima.</p>
+            {% endif %}
+        </div>
+
+        <div class="total-area">
+            <span class="total-label">TOTAL</span>
+            <span class="total-valor">R$ {{ "%.2f"|format(total) }}</span>
+        </div>
+
+        <form action="/finalizar" method="POST">
+            <button type="submit" class="botao-finalizar" {% if not carrinho %}disabled{% endif %}>
+                Finalizar Venda
+            </button>
+        </form>
+
+    </div>
+
+</body>
+</html>
