@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: caixa-mercado
+    env: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn app:app"
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: caixa-mercado-db
+          property: connectionString
+
+databases:
+  - name: caixa-mercado-db
+    plan: free

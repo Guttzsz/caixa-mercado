@@ -1,8 +1,10 @@
 from flask import Flask, render_template, request, redirect, url_for
 from carrinho import criar_carrinho, adicionar_item, calcular_total
 from vendas import finalizar_venda
+from database import inicializar_banco
 
 app = Flask(__name__)
+inicializar_banco()
 
 # O carrinho fica guardado aqui, em memória, enquanto o programa está rodando.
 # Como é um sistema de UM caixa só, isso é suficiente por enquanto.
